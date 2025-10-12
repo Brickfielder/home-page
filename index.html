@@ -11,14 +11,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Dr. Marco Mion — Life after cardiac arrest" />
   <meta property="og:description" content="Principal Clinical Psychologist & researcher focused on post–cardiac arrest survivorship, neurorehabilitation, and family support." />
-  <meta property="og:image" content="SurviveAndThrive-2600.jpg" />
+  <meta property="og:image" content="/docs/assets/SurviveAndThrive-2600.jpg" />
   <meta property="og:url" content="https://example.com" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dr. Marco Mion — Life after cardiac arrest" />
   <meta name="twitter:description" content="Principal Clinical Psychologist & researcher focused on post–cardiac arrest survivorship, neurorehabilitation, and family support." />
-  <meta name="twitter:image" content="SurviveAndThrive-2600.jpg" />
+  <meta name="twitter:image" content="/docs/assets/SurviveAndThrive-2600.jpg" />
 
   <!-- One Google Font (allowed) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -144,7 +144,7 @@
       background:
         linear-gradient(180deg, rgba(7,14,24,.78), rgba(7,14,24,.78)),
         radial-gradient(60% 60% at 25% 0%, rgba(255,122,110,.20), transparent 60%),
-        url('SurviveAndThrive-2600.jpg') center/cover no-repeat;
+        url('/docs/assets/SurviveAndThrive-2600.jpg') center/cover no-repeat;
     }
     .hero .content{position:relative; z-index:1}
     .eyebrow{
@@ -154,6 +154,8 @@
     .hero h1{font-size:clamp(2rem, 5vw, 3rem); line-height:1.15; margin:.9rem 0 .6rem}
     .hero p{color:#e5e7eb; max-width:46ch; font-size:1.08rem}
     .hero-ctas{display:flex; gap:.9rem; flex-wrap:wrap; margin-top:1.2rem}
+    .hero-meta{display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.4rem; font-size:.95rem; color:#cbd5f5}
+    .hero-meta span{display:inline-flex; align-items:center; gap:.45rem; padding:.4rem .85rem; border-radius:999px; background:rgba(15,23,42,.45); border:1px solid rgba(255,255,255,.22)}
 
     /* Sections */
     section{scroll-margin-top: calc(var(--header-h) + 24px)}
@@ -164,6 +166,14 @@
     }
     .section h2{font-size:clamp(1.4rem, 3.2vw, 2rem); line-height:1.2; margin:0 0 .6rem}
     .lead{color:var(--muted); max-width:72ch}
+    .about-grid{display:grid; gap:1.8rem}
+    .about-card{padding:1.35rem; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
+    .about-card h3{margin:.2rem 0 .8rem; font-size:1.05rem}
+    .about-list{list-style:none; padding:0; margin:0; display:grid; gap:.65rem}
+    .about-list li{display:grid; grid-template-columns:auto 1fr; gap:.6rem; align-items:flex-start; color:var(--muted)}
+    .about-list svg{margin-top:.2rem; color:var(--accent)}
+    .about-meta{display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.4rem; color:var(--muted)}
+    .about-meta span{display:inline-flex; gap:.35rem; align-items:center; padding:.45rem .85rem; border-radius:999px; border:1px solid var(--line); background:#fff; box-shadow:0 2px 8px rgba(15,23,42,.06); font-weight:600}
 
     /* Research feature list (three items) */
     .features{display:grid; gap:1rem; margin-top:1rem}
@@ -200,6 +210,7 @@
       .features{grid-template-columns:repeat(3,1fr)}
       .hero{min-height:82vh; padding-top:calc(var(--header-h) + 72px)}
       .hero p{font-size:1.14rem}
+      .about-grid{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
     }
 
     /* Reduced motion */
@@ -244,23 +255,57 @@
       <div class="container content">
         <span class="eyebrow">Principal Clinical Psychologist &amp; Researcher</span>
         <h1>Dr. Marco Mion</h1>
-        <p>Rehabilitation professional &amp; researcher focused on life after cardiac arrest.</p>
+        <p>Guiding survivors and families through evidence-based neurorehabilitation so that life after cardiac arrest is coordinated, hopeful, and humane.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#research">Explore my work</a>
           <a class="btn btn-ghost" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">Publications (ORCID)</a>
+        </div>
+        <div class="hero-meta" role="list" aria-label="Current focus">
+          <span role="listitem">NHS post–cardiac arrest rehabilitation programmes</span>
+          <span role="listitem">Lead investigator, V-CARE virtual support RCT</span>
         </div>
       </div>
     </section>
 
     <!-- About -->
     <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="container stack">
-        <h2 id="about-heading">About</h2>
-        <p class="lead">
-          I’m a clinician–researcher working at the intersection of neurorehabilitation and post–cardiac arrest survivorship.
-          My work spans recovery of cognition and daily function, family support, and building feedback loops between emergency
-          medical services and specialist centres so that care after resuscitation is coordinated, informed, and humane.
-        </p>
+      <div class="container about-grid">
+        <div class="stack" style="gap:1.4rem">
+          <h2 id="about-heading">About</h2>
+          <p class="lead">
+            I’m a clinician–researcher working at the intersection of neurorehabilitation and post–cardiac arrest survivorship.
+            My practice combines cognitive assessment, psychological care, and service design so that survivors and families
+            can rebuild identity, purpose, and community.
+          </p>
+          <div class="about-meta" role="list" aria-label="Professional roles">
+            <span role="listitem">Principal Clinical Psychologist, NHS</span>
+            <span role="listitem">Honorary Research Fellow, Imperial College London</span>
+            <span role="listitem">Advisor, Resuscitation Council UK</span>
+          </div>
+        </div>
+        <aside class="about-card" aria-labelledby="about-card-heading">
+          <h3 id="about-card-heading">Focus areas</h3>
+          <ul class="about-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Translating neuropsychology into pathways that support cognitive recovery and independence.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Designing family-centred education and peer support that honour survivor and carer voices.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Embedding outcome feedback loops between emergency services and specialist centres for continual improvement.</span>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
