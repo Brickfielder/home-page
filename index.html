@@ -135,12 +135,12 @@
     /* Hero (full-bleed background with overlay + spacing so nav isn't cramped) */
     .hero{
       position:relative;
-      min-height:82vh;
+      min-height:62vh;
       display:grid; place-items:center; text-align:left; color:#eef2f7; isolation:isolate;
       padding:calc(var(--header-h) + 72px) 0 clamp(2.4rem, 4vw, 4.2rem);
       background:
-        linear-gradient(180deg, rgba(7,14,24,.82), rgba(7,14,24,.84)),
-        radial-gradient(60% 60% at 22% 0%, rgba(255,122,110,.22), transparent 58%),
+        linear-gradient(180deg, rgba(7,14,24,.5), rgba(7,14,24,.62)),
+        radial-gradient(60% 60% at 22% 0%, rgba(255,122,110,.18), transparent 58%),
         url('docs/assets/SurviveAndThrive-2600.jpg') center/cover no-repeat;
     }
     .hero .content{position:relative; z-index:1}
@@ -203,15 +203,15 @@
     footer a:hover{text-decoration:underline}
 
     /* Larger screens */
-    @media (min-width: 760px){
-      .nav-inline{display:flex; position:static; background:transparent; border:0; padding:0}
-      #site-nav{position:static; display:flex; gap:.25rem; border:none; padding:0}
-      #site-nav a{display:inline-block; padding:.6rem .8rem}
-      .menu-btn{display:none}
-      .features{grid-template-columns:repeat(3,1fr)}
-      .hero{min-height:82vh}
-      .hero p{font-size:1.14rem}
-    }
+      @media (min-width: 760px){
+        .nav-inline{display:flex; position:static; background:transparent; border:0; padding:0}
+        #site-nav{position:static; display:flex; gap:.25rem; border:none; padding:0}
+        #site-nav a{display:inline-block; padding:.6rem .8rem}
+        .menu-btn{display:none}
+        .features{grid-template-columns:repeat(3,1fr)}
+        .hero{min-height:62vh}
+        .hero p{font-size:1.14rem}
+      }
 
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce){
