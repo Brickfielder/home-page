@@ -180,6 +180,15 @@
     @media (max-width:700px){ .hero-img{object-position:75% center;} }
     @media (max-width:520px){ .hero-img{object-position:78% center;} }
     @media (max-width:600px){ .eyebrow{transform:translateY(-8px);} }
+/* Fine-tune hero text placement on small screens */
+@media (max-width: 640px){
+  .hero .content {
+    transform: translateY(-8%);
+  }
+  .eyebrow {
+    transform: translateY(-10px);
+  }
+}
   </style>
 </head>
 <body>
