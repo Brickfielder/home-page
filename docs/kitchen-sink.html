@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UI Kitchen Sink (Marco)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f172a;--muted:#4b5563;--bg:#fff;--line:#e5e7eb;--surface:#f8fafc;--accent:#ff7a6e;--accent-ink:#0b1224;--radius:16px;--shadow:0 6px 24px rgba(15,23,42,.08);--maxw:1120px}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:var(--bg);line-height:1.6}
+  .container{width:min(var(--maxw),100%);margin-inline:auto;padding:24px}
+  .btn{display:inline-flex;gap:.5rem;align-items:center;padding:.9rem 1.1rem;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid #cbd5e1}
+  .btn-primary{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+  .feature{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .icon{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow)}
+  .stack{display:grid;gap:1rem}
+</style>
+</head>
+<body>
+  <div class="container stack">
+    <h1>Heading One</h1>
+    <p>Body text. This page helps check spacing, headings, buttons, and cards.</p>
+    <div>
+      <a class="btn btn-primary" href="#">Primary</a>
+      <a class="btn" href="#">Ghost</a>
+    </div>
+    <div class="feature">
+      <div class="icon">✓</div>
+      <div><h3>Feature title</h3><p>One sentence summary of a research strand.</p></div>
+    </div>
+  </div>
+</body>
+</html>
