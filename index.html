@@ -272,4 +272,84 @@
     </section>
 
     <!-- Publications -->
-    <section class="section" id
+    <section class="section" id="publications">
+      <div class="container stack">
+        <h2>Publications</h2>
+        <div class="card">
+          <p class="lead" style="margin-bottom:1rem">
+            Selected outputs in cardiac arrest survivorship, neuropsychological outcomes, and service design.
+            Visit my ORCID for the full record and latest updates.
+          </p>
+          <a class="btn btn-primary" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener" aria-label="Open ORCID profile in a new tab">Open ORCID</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ideas & Other Projects -->
+    <section class="section" id="ideas">
+      <div class="container">
+        <h2>Ideas &amp; Other Projects</h2>
+        <p class="lead">
+          Exploring new approaches to long-term recovery after resuscitation —
+          <a class="link" href="/ideas" aria-label="Go to ideas and other projects">see ideas</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Talks & Media -->
+    <section class="section" id="talks">
+      <div class="container stack">
+        <h2>Talks &amp; Media</h2>
+        <div class="card">
+          <p class="lead" style="margin-bottom:1rem">
+            I speak on cognitive recovery after cardiac arrest, family perspectives, and building humane feedback systems across services.
+          </p>
+          <a class="btn btn-primary" href="mailto:marco@example.com?subject=Speaking%20enquiry" aria-label="Send a speaking enquiry email">Speaking enquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo" id="contact">
+    <div class="container">
+      <div class="cluster" style="justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+        <div class="stack" style="gap:.25rem">
+          <strong>Contact</strong>
+          <a class="link" href="mailto:m.mion@nhs.net">NHS email</a>
+        </div>
+        <div class="stack" style="gap:.25rem">
+          <strong>Elsewhere</strong>
+          <div class="cluster" style="gap:.75rem">
+            <a href="https://orcid.org/0000-0002-3656-5965" target="_blank" rel="noopener">ORCID</a>
+            <a href="https://scholar.google.com/citations?user=PLACEHOLDER" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="https://github.com/Brickfielder" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
+        <span>© <span id="year"></span> Dr. Marco Mion</span>
+        <span class="pill" aria-hidden="true">Life after cardiac arrest</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Remove no-js class
+    document.documentElement.classList.remove('no-js');
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle?.addEventListener('click', () => {
+      const open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+  </script>
+</body>
+</html>
