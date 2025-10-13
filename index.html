@@ -33,11 +33,41 @@
       --accent:#ff7a6e;
       --accent-ink:#0b1224;
       --surface:#f8fafc;
+      --surface-elevated:#ffffff;
+      --header-bg:rgba(255,255,255,.9);
+      --menu-btn-bg:#ffffff;
+      --menu-btn-border:#d1d5db;
+      --ghost-bg:#ffffff;
+      --ghost-border:#cbd5e1;
+      --icon-bg:#ffffff;
+      --card-border:rgba(15,23,42,.06);
       --radius:16px;
       --shadow:0 6px 24px rgba(15,23,42,0.08);
       --focus:0 0 0 3px rgba(255,122,110,.45),0 0 0 6px rgba(15,23,42,.35);
       --maxw:1120px;
       --header-h:72px;
+      color-scheme:light;
+    }
+
+    :root[data-theme="dark"]{
+      --bg:#0b1220;
+      --ink:#e2e8f0;
+      --muted:#94a3b8;
+      --line:rgba(148,163,184,0.22);
+      --accent:#ff8a80;
+      --accent-ink:#2f1010;
+      --surface:#101a2c;
+      --surface-elevated:#152236;
+      --header-bg:rgba(11,18,32,.86);
+      --menu-btn-bg:#1a2741;
+      --menu-btn-border:#31476b;
+      --ghost-bg:rgba(15,23,42,.7);
+      --ghost-border:#3b4f72;
+      --icon-bg:rgba(15,23,42,.78);
+      --card-border:rgba(148,163,184,.18);
+      --shadow:0 14px 36px rgba(2,6,23,0.45);
+      --focus:0 0 0 3px rgba(255,138,128,.4),0 0 0 6px rgba(15,23,42,.5);
+      color-scheme:dark;
     }
 
     *,*::before,*::after{box-sizing:border-box}
@@ -70,7 +100,7 @@
     .btn:focus-visible{outline:none;box-shadow:var(--focus)}
     .btn-primary{background:var(--accent);color:var(--accent-ink)}
     .btn-primary:hover{transform:translateY(-1px);filter:brightness(.98)}
-    .btn-ghost{background:#fff;color:var(--ink);border-color:#cbd5e1}
+    .btn-ghost{background:var(--ghost-bg);color:var(--ink);border-color:var(--ghost-border)}
     .btn-ghost:hover{transform:translateY(-1px)}
     .link{text-decoration:underline;text-underline-offset:3px}
 
@@ -78,7 +108,7 @@
     header{
       position:sticky;top:0;z-index:50;
       backdrop-filter:saturate(140%) blur(8px);
-      background:rgba(255,255,255,.9);
+      background:var(--header-bg);
       border-bottom:1px solid var(--line);
       box-shadow:0 2px 6px rgba(15,23,42,.04);
     }
@@ -88,11 +118,11 @@
     nav[aria-label="Primary"] a{font-weight:700;padding:.6rem .8rem;border-radius:10px;}
     nav[aria-label="Primary"] a:focus-visible{box-shadow:var(--focus);outline:none}
     .nav-inline{display:none}
-    .menu-btn{border:2px solid #d1d5db;background:#fff;border-radius:12px;padding:.55rem .7rem;line-height:0;}
+    .menu-btn{border:2px solid var(--menu-btn-border);background:var(--menu-btn-bg);color:var(--ink);border-radius:12px;padding:.55rem .7rem;line-height:0;}
     .menu-btn svg{display:block}
     #site-nav[data-open="true"]{display:block}
     #site-nav{
-      position:absolute;top:var(--header-h);left:0;right:0;background:#fff;
+      position:absolute;top:var(--header-h);left:0;right:0;background:var(--surface-elevated);
       border-bottom:1px solid var(--line);padding:.4rem 1rem;
     }
     #site-nav a{display:block;padding:.7rem 0}
@@ -142,14 +172,14 @@
       transition:transform .25s ease,box-shadow .25s ease;
     }
     .feature:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-    .icon{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);
+    .icon{width:40px;height:40px;border-radius:10px;background:var(--icon-bg);border:1px solid var(--line);
       display:grid;place-items:center;box-shadow:var(--shadow);}
     .feature h3{margin:.1rem 0 .2rem;font-size:1.06rem}
     .feature p{margin:0;color:var(--muted)}
 
     /* Cards */
     .card{
-      position:relative;padding:1.2rem;background:#fff;border:1px solid rgba(15,23,42,.06);
+      position:relative;padding:1.2rem;background:var(--surface-elevated);border:1px solid var(--card-border);
       border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
       transition:transform .25s ease,box-shadow .25s ease;
     }
@@ -165,10 +195,31 @@
     footer a{color:var(--ink);}
     footer a:hover{text-decoration:underline;}
 
+    .theme-toggle{
+      border:2px solid var(--menu-btn-border);
+      background:var(--menu-btn-bg);
+      color:var(--ink);
+      border-radius:12px;
+      padding:.55rem .7rem;
+      display:inline-flex;
+      align-items:center;
+      gap:.35rem;
+      font-weight:700;
+      line-height:1;
+      transition:transform .2s ease;
+    }
+    .theme-toggle:hover{transform:translateY(-1px);}
+    .theme-toggle svg{display:block}
+    .theme-toggle span{font-size:.9rem;}
+    .icon-sun{display:block}
+    .icon-moon{display:none}
+    :root[data-theme="dark"] .icon-sun{display:none}
+    :root[data-theme="dark"] .icon-moon{display:block}
+
     /* Media queries */
     @media (min-width:760px){
       .nav-inline{display:flex;position:static;background:transparent;border:0;padding:0}
-      #site-nav{position:static;display:flex;gap:.25rem;border:none;padding:0}
+      #site-nav{position:static;display:flex;gap:.25rem;border:none;padding:0;background:transparent}
       #site-nav a{display:inline-block;padding:.6rem .8rem}
       .menu-btn{display:none}
       .features{grid-template-columns:repeat(3,1fr)}
@@ -206,9 +257,16 @@
         <a href="#talks">Talks &amp; Media</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="menu-toggle" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
+      <div class="cluster" style="align-items:center;gap:.5rem;">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V3m0 18v-2m7-7h2M3 12h2m12.95 6.95 1.41 1.41M6.64 6.64 5.23 5.23m12.72 0 1.41 1.41M6.64 17.36l-1.41 1.41M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Theme</span>
+        </button>
+        <button id="menu-toggle" class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -358,6 +416,38 @@
       const open = nav.getAttribute('data-open') === 'true';
       nav.setAttribute('data-open', String(!open));
       toggle.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const storedTheme = window.localStorage.getItem('theme-preference');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = (theme) => {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeToggle?.setAttribute('aria-pressed', 'true');
+      } else {
+        root.removeAttribute('data-theme');
+        themeToggle?.setAttribute('aria-pressed', 'false');
+      }
+    };
+
+    const resolvedTheme = storedTheme || (systemPrefersDark.matches ? 'dark' : 'light');
+    applyTheme(resolvedTheme);
+
+    systemPrefersDark.addEventListener?.('change', (event) => {
+      if (!window.localStorage.getItem('theme-preference')) {
+        applyTheme(event.matches ? 'dark' : 'light');
+      }
+    });
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const nextTheme = isDark ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      window.localStorage.setItem('theme-preference', nextTheme);
     });
   </script>
 </body>
