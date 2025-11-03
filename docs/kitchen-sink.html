@@ -29,5 +29,14 @@
       <div><h3>Feature title</h3><p>One sentence summary of a research strand.</p></div>
     </div>
   </div>
+  <footer style="margin-top:2.5rem;border-top:1px solid var(--line);background:var(--surface);">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:1.25rem 24px;font-size:.95rem;">
+      <span>© <span id="year"></span> Dr. Marco Mion</span>
+      <a href="../privacy.html" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;">Privacy &amp; Cookies</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
